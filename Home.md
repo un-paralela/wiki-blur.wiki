@@ -22,7 +22,7 @@ En la imagen se muestra el desenfoque gaussiano para un pixel con un kernel (rad
 En esta imagen se muestra ahora el desenfoque gaussiano para un pixel con un kernel de 5, es decir, los pixels vecinos que estén a 2 pixels de distancia del pixel original.
 Este proceso se aplica a cada uno de los pixels de una imagen y, para las imágenes que se utilizaron, en cada uno de sus canales, es decir, para una imagen RGB que contiene 3 canales.
 
-El algoritmo en c++, esta encapsulado en una funcion que recibe cinco parametros y retoruna un nuevo pixel, los parametros son: indice de la fila actual, indice de la columna actual, numero total de filas, numero total de columnas, imagen. El algoritmo crea un vector de pixeles el cual contendra todos los pixeles con los que se promediara el pixel actual, mediante tres for anidados recorremos cada uno de los pixeles necesarios, y con los if evitamos acceder a posiciones fuera de limites.
+El algoritmo en c++ que usamos para cada una de las modalidades de paralelizacion esta encapsulado en una función que recibe cinco parámetros y retorna un nuevo pixel, los parámetros son: indice de la fila actual, indice de la columna actual, numero total de filas, numero total de columnas, imagen. El algoritmo crea un vector de pixeles el cual contendrá todos los pixeles con los que se promediara el pixel actual, mediante tres for anidados recorremos cada uno de los pixeles necesarios, y con los if evitamos acceder a posiciones fuera de limites.
 
 ```c++
 Vec3b newPixel(int fil, int col, int numFil, int numCol){
