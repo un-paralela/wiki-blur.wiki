@@ -87,7 +87,7 @@ for (int i = 0; i < numHilos; ++i)
 	}
  }
 ```
-La funcion **runThreads** es la que define que hilo hace qué:
+La funcion **runThreads** es la que define que hilo hace qué, es lo mismo que la secuencial pero subdividida por decirlo de alguna manera:
 
 ```c++
 
@@ -104,11 +104,9 @@ void *runThreads( void *threadarg){
 	{
 	    for(int j = 0; j < src.cols; j++)
 	    {
-			clonHilos.at<Vec3b>(i, j) = newPixel(i,j, clonHilos.rows, clonHilos.cols,  clonHilos);		
+		clonHilos.at<Vec3b>(i, j) = newPixel(i,j, clonHilos.rows, clonHilos.cols,  clonHilos);		
 	    }
 	}
-	
-	
 	pthread_exit(NULL);
 	
 }
