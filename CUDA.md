@@ -1,7 +1,8 @@
 <p align="center"><img src="https://upload.wikimedia.org/wikipedia/en/b/b9/Nvidia_CUDA_Logo.jpg"></p>
 
 # CUDA
-
+* [Introducción](#introducci%C3%B3n)
+* [Efecto borroso](#efecto-borroso)
 ***
 El código de la aplicación se encuentra [aquí](https://github.com/un-paralela/wiki-blur/blob/develop/CUDA/Blur.cu)
 ***
@@ -19,3 +20,12 @@ En CUDA los hilos son organizados en bloques y así mismo estos bloques son orga
 La cantidad de bloques por cuadrícula y la cantidad de hilos por bloque se pueden definir al momento en el que se define la parte del código que se desea paralelizar. Aquí se tiene un ejemplo de las cuadrículas, bloques e hilos.
 <p align="center"><img src="https://devblogs.nvidia.com/parallelforall/wp-content/uploads/2017/01/cuda_indexing.png"></p>
 Para una aplicación determinada se definió que se iban a tener 4095 bloques por cuadrícula y que cada bloque iba a tener 256 hilos. Ahora si se desea conocer el identificador de un hilo se puede obtener mediante la formula que se muestra en la imagen.
+
+## Efecto borroso
+**Nota**: Por motivos de arquitectura al momento de realizar la programación del efecto borroso no se tenía CUDA y OpenCV en un mismo computador por tanto se tuvo que definir otra forma para la lectura de la imagen sin hacer uso de OpenCV. En este caso se definieron 3 parámetros iniciales, 3 archivos con los valores de los pixels en los canales R, G y B.
+
+***
+Ahora conociendo el concepto de cuadrículas, bloques por cuadrícula y de hilos por bloque, se puede definir cómo se paralelizó el efecto borroso usando CUDA. Se define que cada hilo se va a encargar del efecto borroso de un pixel específico en cada uno de sus 3 canales.
+
+La aplicación recibe como parámetros el tamaño de la imagen, es decir, número de filas y número de columnas, además del valor del kernel y se definió que el número de hilos por bloque fuera un parámetro ingresado por el usuario. Finalmente para obtener el número de bloques por cuadrícula se obtiene según la siguiente fórmula:
+<p align="center"><img src="https://latex.codecogs.com/png.latex?\huge&space;\frac{ROWS&space;*&space;COLS&space;&plus;&space;threadsPerBlock&space;-&space;1}{threadsPerBlock}"/></p>
