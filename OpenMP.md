@@ -3,14 +3,12 @@ Para hacer el efecto borroso de una imagen con openMP es un poco mas sencillo y 
 ```c++
 int main( int argc, char *argv[] )
 {
-	string image = argv[1];
-	MAX_KERNEL_LENGTH = atoi(argv[2]);
-	numHilos = atoi(argv[3]);
-
-	//secuencial(image);
-	runThreads(image);
-	
-  return 0;
+    string image = argv[1];
+    MAX_KERNEL_LENGTH = atoi(argv[2]);
+    numHilos = atoi(argv[3]);
+    //secuencial(image);
+    runThreads(image);
+    return 0;
 }
 ```  
 La manera secuencial la explique previamente en el tutorial de posix, es la misma.
@@ -35,7 +33,7 @@ Creamos un arreglo de enteros, el tamaño estara defiinido por el numero de hilo
 int limits[numHilos];
 for (int i = 0; i < numHilos; ++i)
 {
-     limits[i] = delta * i  ;
+    limits[i] = delta * i  ;
 }
 ``` 
 
@@ -43,32 +41,20 @@ Ahora para determinar que hará cada hilo encerramos un trozo de codigo similar 
 
 ```c++
 #pragma omp parallel
-	{
-		int idHilo = omp_get_thread_num();
+{
+    int idHilo = omp_get_thread_num();
 
-		int start = limits[count];
-		int finish = start + delta;
-		
+    int start = limits[count];
+    int finish = start + delta;	
 
-		count += 1;
-		#pragma omp parallel for collapse(2) 
-		for(int i = start; i < finish; i++)
-		{
-		    for(int j = 0; j < src.cols; j++)
-		    {
-		        src.at<Vec3b>(i, j) = newPixel(i,j, src.rows, src.cols);
-		    }
-		}
+    count += 1;
+    #pragma omp parallel for collapse(2) 
+    for(int i = start; i < finish; i++)
+    {
+        for(int j = 0; j < src.cols; j++)
+        {
+            src.at<Vec3b>(i, j) = newPixel(i,j, src.rows, src.cols);
 	}
-``` 
-
-
-
-
-
-
-
-
-
-
-
+    }
+}
+```
