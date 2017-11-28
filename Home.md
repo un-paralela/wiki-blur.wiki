@@ -2,11 +2,11 @@
 
 # Efecto borroso
 
-Dentro de esta wiki se explicará el efecto borroso desarrollado con múltiples herramientas de forma paralela para imágenes de 720, 1080 y 4000p. Los métodos utilizados fueron:
+Dentro de esta wiki se explicará el efecto borroso desarrollado con múltiples herramientas de forma paralela para imágenes de 720, 1080 y 4000p. Los herramientas utilizadas fueron:
 
-* POXIS
-* OpenMP
-* CUDA
+* [POXIS](https://es.wikipedia.org/wiki/POSIX)
+* [OpenMP](https://es.wikipedia.org/wiki/OpenMP)
+* [CUDA](https://es.wikipedia.org/wiki/CUDA)
 
 Todo esto con el fin de ver como la programación paralela puede reducir los tiempos de ejecución de un programa o una aplicación y de igual forma aprovechar recursos de nuestras máquinas que no logramos utilizar completamente si solo se piensa de forma secuencial.
 
@@ -69,3 +69,7 @@ Después de tener todos los pixels vecinos necesarios del pixel el cuestión, to
 
 ## Paralelismo
 Ya que se usaron distintas herramientas para esta aplicación, la forma de paralelizar con cada una de ellas varía de cierta forma, es por ello que se explicará cómo se llego a cada una de las soluciones en cada una de las herramientas, cómo se dividió la aplicación y por qué se llegó a esa solución.
+Aquí se presentan las explicaciones para cada una de las herramientas:
+* [POSIX](https://github.com/un-paralela/wiki-blur/wiki/POSIX)
+* [OpenMP](https://github.com/un-paralela/wiki-blur/wiki/OpenMP)
+* [CUDA](https://github.com/un-paralela/wiki-blur/wiki/CUDA)
