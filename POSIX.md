@@ -11,3 +11,11 @@ Recordemos que la declaración de estas variables las tenemos en la parte de arr
 ```c++
 Mat src; Mat clonHilos; Mat clonSecuencial;
 ``` 
+Nuevamente vamos al main en donde leemos la imagen con el nombre que recibimos como parametro, y creamos dos copias las cuales seran las imagenes que modificaremos posteriormente, una para los hilos y la otra para el secuencial. 
+
+```c++
+clonHilos = imread(image);
+clonSecuencial = imread(image);
+``` 
+# Secuencial
+
