@@ -84,7 +84,7 @@ Vec3b newPixel(int fil, int col, int numFil, int numCol){
 }
 ```
 
-Después de tener todos los pixeles vecinos necesarios del pixel el cuestión, tomamos cada uno de los componentes rgb de cada pixel y los promediamos, los resultados los asignamos a un nuevo pixel creado, y este pixel sera el pixel que retornara la función para que sea asignado posteriormente. Cabe aclarar que esta función se llama filas * columnas tenga la imagen en pixeles. 
+Después de tener todos los pixeles vecinos necesarios del pixel el cuestión, tomamos cada uno de los componentes rgb de cada pixel y los promediamos, los resultados los asignamos a un nuevo pixel creado, y este pixel sera el pixel que retornara la función para que sea asignado posteriormente. Cabe aclarar que esta función es llamada la cantidad de  filas * columnas tenga la imagen en pixeles. 
 
 ## Paralelismo
 Ya que se usaron distintas herramientas para esta aplicación, la forma de paralelizar con cada una de ellas varía de cierta forma, es por ello que se explicará cómo se llego a cada una de las soluciones en cada una de las herramientas, cómo se dividió la aplicación y por qué se llegó a esa solución.
