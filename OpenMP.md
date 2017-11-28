@@ -15,7 +15,7 @@ int main( int argc, char *argv[] )
 ```  
 La manera secuencial la explique previamente en el tutorial de posix, es la misma.
 
-##Hilos
+## Hilos
 
 Para ellos creamos una función la cual recibe el nombre de la imagen para la cual haremos el efecto borroso, primero le decimos al programa cuantos hilos usaremos, esto se hace, de siguiente manera:
 
