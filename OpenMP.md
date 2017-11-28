@@ -1,8 +1,7 @@
 Para hacer el efecto borroso de una imagen con openMP es un poco mas sencillo y mas fácil de entender. Primero que todo y de manera similar al método de posix, en el método main de nuestro programa(.cpp) leemos tres parámetros los cuales recibiremos como al ejecutar nuestro programa, estos son: nombre de la imagen, tamaño de kernel y numero de hilos.A continuación vemos como tomamos estos parámetros, tendiendo en cuenta que las variables las declaramos como variables globales en la parte superior del programa, adicionalmente tenemos dos lineas abajo, la primera la descomentamos cuando queramos correr el programa de manera secuencial y la segunda la descomentamos cuando queramos correr nuestro programa con hilos usando este método.
 
 ```c++
-int main( int argc, char *argv[] )
-{
+int main( int argc, char *argv[] ){
     string image = argv[1];
     MAX_KERNEL_LENGTH = atoi(argv[2]);
     numHilos = atoi(argv[3]);
@@ -31,8 +30,7 @@ Creamos un arreglo de enteros, el tamaño estara defiinido por el numero de hilo
 
 ```c++
 int limits[numHilos];
-for (int i = 0; i < numHilos; ++i)
-{
+for (int i = 0; i < numHilos; ++i){
     limits[i] = delta * i  ;
 }
 ``` 
@@ -49,10 +47,8 @@ Ahora para determinar que hará cada hilo encerramos un trozo de codigo similar 
 
     count += 1;
     #pragma omp parallel for collapse(2) 
-    for(int i = start; i < finish; i++)
-    {
-        for(int j = 0; j < src.cols; j++)
-        {
+    for(int i = start; i < finish; i++){
+        for(int j = 0; j < src.cols; j++){
             src.at<Vec3b>(i, j) = newPixel(i,j, src.rows, src.cols);
 	}
     }
