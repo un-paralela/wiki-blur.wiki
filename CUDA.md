@@ -25,6 +25,8 @@ Para una aplicación determinada se definió que se iban a tener 4095 bloques po
 **Nota**: Por motivos de arquitectura al momento de realizar la programación del efecto borroso no se tenía CUDA y OpenCV en un mismo computador por tanto se tuvo que definir otra forma para la lectura de la imagen sin hacer uso de OpenCV. En este caso se definieron 3 parámetros iniciales, 3 archivos con los valores de los pixels en los canales R, G y B.
 
 ***
+Para poder entender la imagen, esta se transformó en un array 
+
 Ahora conociendo el concepto de cuadrículas, bloques por cuadrícula y de hilos por bloque, se puede definir cómo se paralelizó el efecto borroso usando CUDA. Se define que cada hilo se va a encargar del efecto borroso de un pixel específico en cada uno de sus 3 canales.
 
 La aplicación recibe como parámetros el tamaño de la imagen, es decir, número de filas y número de columnas, además del valor del kernel y se definió que el número de hilos por bloque fuera un parámetro ingresado por el usuario. Finalmente para obtener el número de bloques por cuadrícula se obtiene según la siguiente fórmula:
