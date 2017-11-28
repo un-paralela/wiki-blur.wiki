@@ -26,10 +26,8 @@ double secuencial( string image){
     src = imread(image);
     clock_t timeStart, timeFinish;
     imeStart = clock();
-    for(int i = 0; i < src.rows; i++)
-    {
-        for(int j = 0; j < src.cols; j++)
-        {
+    for(int i = 0; i < src.rows; i++){
+        for(int j = 0; j < src.cols; j++){
             clonSecuencial.at<Vec3b>(i, j) = newPixel(i,j, src.rows, src.cols, clonSecuencial);
         }
     }
@@ -67,8 +65,7 @@ delta = src.rows/numHilos;
 Creamos los hilos y asignamos sus limites; en la creación de los hilos llamamos una funcion que es la funcion que ejecutara cada hilo, esta funcion la he llamdado:  runThreads
 
 ```c++
-for (int i = 0; i < numHilos; ++i)
-{
+for (int i = 0; i < numHilos; ++i){
     td[i].start = delta * i;
     td[i].finish = (delta * i) + delta;
     rc = pthread_create(&threads[i], NULL, runThreads, (void *)&td[i]);
@@ -77,8 +74,7 @@ for (int i = 0; i < numHilos; ++i)
 El siguiente código es para verificar que todos los hilos han terminado:
 
 ```c++
-for (int i = 0; i < numHilos; ++i)
-{
+for (int i = 0; i < numHilos; ++i){
     void *ret;
     if (pthread_join(threads[i], &ret) != 0) {
         perror("pthread_create() error");
@@ -98,10 +94,8 @@ void *runThreads( void *threadarg){
     int start = my_data->start;
     int end = my_data->finish;
 
-    for(int i =start; i < end; i++)
-    {
-        for(int j = 0; j < src.cols; j++)
-        {
+    for(int i =start; i < end; i++){
+        for(int j = 0; j < src.cols; j++){
             clonHilos.at<Vec3b>(i, j) = newPixel(i,j, clonHilos.rows, clonHilos.cols,  clonHilos);		
         }
     }
