@@ -23,21 +23,20 @@ Para hacer el efecto borroso de la imagen de manera secuencial creamos una funci
 
 ```c++
 double secuencial( string image){
-	src = imread(image);
-	clock_t timeStart, timeFinish;
-	timeStart = clock();
+    src = imread(image);
+    clock_t timeStart, timeFinish;
+    imeStart = clock();
+    for(int i = 0; i < src.rows; i++)
+    {
+        for(int j = 0; j < src.cols; j++)
+        {
+            clonSecuencial.at<Vec3b>(i, j) = newPixel(i,j, src.rows, src.cols, clonSecuencial);
+        }
+    }
+    timeFinish = clock();
 
-	for(int i = 0; i < src.rows; i++)
-	{
-	    for(int j = 0; j < src.cols; j++)
-	    {
-	        clonSecuencial.at<Vec3b>(i, j) = newPixel(i,j, src.rows, src.cols, clonSecuencial);
-	    }
-	}
-	timeFinish = clock();
-
-	double time = (double(timeFinish-timeStart)/CLOCKS_PER_SEC);
-	return time;
+    double time = (double(timeFinish-timeStart)/CLOCKS_PER_SEC);
+    return time;
 }
 ```
 Ahora en el main solo basta con llamar esta funcion para hacer el efecto borroso secuencial:
@@ -70,22 +69,22 @@ Creamos los hilos y asignamos sus limites; en la creación de los hilos llamamos
 ```c++
 for (int i = 0; i < numHilos; ++i)
 {
-     td[i].start = delta * i;
-     td[i].finish = (delta * i) + delta;
-     rc = pthread_create(&threads[i], NULL, runThreads, (void *)&td[i]);
+    td[i].start = delta * i;
+    td[i].finish = (delta * i) + delta;
+    rc = pthread_create(&threads[i], NULL, runThreads, (void *)&td[i]);
 }
 ```
 El siguiente código es para verificar que todos los hilos han terminado:
 
 ```c++
 for (int i = 0; i < numHilos; ++i)
- {
-   	void *ret;
-   	if (pthread_join(threads[i], &ret) != 0) {
-		perror("pthread_create() error");
-		exit(3);
-	}
- }
+{
+    void *ret;
+    if (pthread_join(threads[i], &ret) != 0) {
+        perror("pthread_create() error");
+        exit(3);
+    }
+}
 ```
 La funcion **runThreads** es la que define que hilo hace qué, es lo mismo que la secuencial pero subdividida por decirlo de alguna manera:
 
@@ -93,33 +92,19 @@ La funcion **runThreads** es la que define que hilo hace qué, es lo mismo que l
 
 void *runThreads( void *threadarg){	
 
-	struct thread_data *my_data;
-   	my_data = (struct thread_data *) threadarg;
-	
-   	int start = my_data->start;
-   	int end = my_data->finish;
+    struct thread_data *my_data;
+    my_data = (struct thread_data *) threadarg;
 
-   	
-	for(int i =start; i < end; i++)
-	{
-	    for(int j = 0; j < src.cols; j++)
-	    {
-		clonHilos.at<Vec3b>(i, j) = newPixel(i,j, clonHilos.rows, clonHilos.cols,  clonHilos);		
-	    }
-	}
-	pthread_exit(NULL);
-	
+    int start = my_data->start;
+    int end = my_data->finish;
+
+    for(int i =start; i < end; i++)
+    {
+        for(int j = 0; j < src.cols; j++)
+        {
+            clonHilos.at<Vec3b>(i, j) = newPixel(i,j, clonHilos.rows, clonHilos.cols,  clonHilos);		
+        }
+    }
+    pthread_exit(NULL);
 }
 ```
-
-
-
-
-
-
-
-
-
- 
-
-
