@@ -26,52 +26,33 @@ El algoritmo en c++ que usamos para cada una de las modalidades de paralelizacio
 
 ```c++
 Vec3b newPixel(int fil, int col, int numFil, int numCol){
-	
-	
-	int size = (MAX_KERNEL_LENGTH * MAX_KERNEL_LENGTH) - 1; 
-	int level = MAX_KERNEL_LENGTH/2;
-	Vec3b pos[size];
-	for (int i = 0; i < size; ++i)
-	{
-		pos[i] = 0;	
-	}
+    int size = (MAX_KERNEL_LENGTH * MAX_KERNEL_LENGTH) - 1; 
+    int level = MAX_KERNEL_LENGTH/2;
+    Vec3b pos[size];
+    for (int i = 0; i < size; ++i){
+        pos[i] = 0;	
+    }
 
-	int index = 0;
-	
-	for (int k = 1; k <= level; ++k)
-	{
-		
-		for (int i = -k; i <=k; ++i)
-		{
-			for (int j = -k; j <=k; ++j)
-			{
-				
-				if ( abs(i) == k || abs(j) == k)
-				{
-					if (fil + i >= 0 && fil + i < numFil  &&  col + j >= 0 && col + j < numCol)
-					{
-						pos[index]  = src.at<Vec3b>(fil + i, col + j);
-					}
-					index += 1;
-
-				}
-				
-				
-			}
-		}
-	
-	}
-	
-	
-
-	int blue = 0;
+    int index = 0;
+    for (int k = 1; k <= level; ++k){
+        for (int i = -k; i <=k; ++i){
+            for (int j = -k; j <=k; ++j){
+                if ( abs(i) == k || abs(j) == k){
+                    if (fil + i >= 0 && fil + i < numFil  &&  col + j >= 0 && col + j < numCol){
+                        pos[index]  = src.at<Vec3b>(fil + i, col + j);
+                    }
+                    index += 1;
+                }
+            }
+        }
+    }
+    int blue = 0;
     int green = 0;
     int red = 0;
-    for (int i = 0; i < size; ++i)
-    {
-    	 blue += pos[i][0];
-         green += pos[i][1];
-         red += pos[i][2];
+    for (int i = 0; i < size; ++i){
+        blue += pos[i][0];
+        green += pos[i][1];
+        red += pos[i][2];
     }
 
     Vec3b newPixel = src.at<Vec3b>(fil, col);
@@ -84,7 +65,7 @@ Vec3b newPixel(int fil, int col, int numFil, int numCol){
 }
 ```
 
-Después de tener todos los pixeles vecinos necesarios del pixel el cuestión, tomamos cada uno de los componentes rgb de cada pixel y los promediamos, los resultados los asignamos a un nuevo pixel creado, y este pixel sera el pixel que retornara la función para que sea asignado posteriormente. Cabe aclarar que esta función es llamada la cantidad de  filas * columnas tenga la imagen en pixeles. 
+Después de tener todos los pixels vecinos necesarios del pixel el cuestión, tomamos cada uno de los componentes RGB de cada pixel y los promediamos, los resultados los asignamos a un nuevo pixel creado, y este pixel sera el pixel que retornara la función para que sea asignado posteriormente. Cabe aclarar que esta función es llamada la cantidad de  filas * columnas tenga la imagen en pixels. 
 
 ## Paralelismo
 Ya que se usaron distintas herramientas para esta aplicación, la forma de paralelizar con cada una de ellas varía de cierta forma, es por ello que se explicará cómo se llego a cada una de las soluciones en cada una de las herramientas, cómo se dividió la aplicación y por qué se llegó a esa solución.
